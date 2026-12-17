@@ -18,7 +18,7 @@ jobs:
 
       - name: Fetch and append traffic stats
         env:
-          GH_TOKEN: ${{ secrets.TRAFFIC_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p traffic
 
@@ -45,7 +45,7 @@ jobs:
 
       - name: Update lifetime stats
         env:
-          GH_TOKEN: ${{ secrets.TRAFFIC_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: |
           python3 - <<'PYEOF'
