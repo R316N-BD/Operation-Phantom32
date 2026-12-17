@@ -291,13 +291,21 @@ static String cfg_json_escape(const char *in) {
   String out;
   for (const char *p = in; p && *p; p++) {
     unsigned char c = (unsigned char)*p;
-    if (c == '"' || c == '\\')
-      { out += '\\'; out += (char)c; }
-    else if (c == '\n') out += "\\n";
-    else if (c == '\r') out += "\\r";
-    else if (c == '\t') out += "\\t";
-    else if (c < 0x20) { char b[8]; snprintf(b, sizeof(b), "\\u%04x", c); out += b; }
-    else out += (char)c;
+    if (c == '"' || c == '\\') {
+      out += '\\';
+      out += (char)c;
+    } else if (c == '\n')
+      out += "\\n";
+    else if (c == '\r')
+      out += "\\r";
+    else if (c == '\t')
+      out += "\\t";
+    else if (c < 0x20) {
+      char b[8];
+      snprintf(b, sizeof(b), "\\u%04x", c);
+      out += b;
+    } else
+      out += (char)c;
   }
   return out;
 }
@@ -346,7 +354,8 @@ inline void cfg_routes() {
       return;
     }
     server.send(200, "application/json",
-                "{\"key\":\"" + cfg_json_escape(key) + "\",\"value\":\"" + cfg_json_escape(cfg_get(key)) + "\"}");
+                "{\"key\":\"" + cfg_json_escape(key) + "\",\"value\":\"" +
+                    cfg_json_escape(cfg_get(key)) + "\"}");
   });
 
   server.on("/api/cfg/set", HTTP_POST, []() {
